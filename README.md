@@ -14,11 +14,43 @@ Built with Python, Flask, SQLite and pytest.
 | 4 | Shopping coupons | Planned |
 | 5 | Password reset | Planned |
 
-## Run the tests (Windows PowerShell)
+## Project 1 in one picture
+
+Alice is logged in and asks for Bob's profile.
+
+```mermaid
+flowchart LR
+    A["Alice opens /users/2"] --> V{"Which version?"}
+    V -->|vulnerable| L["Checks only: logged in?"] --> B["Shows Bob's data ❌"]
+    V -->|secure| O["Also checks: is this yours?"] --> N["Not Found ✅"]
+```
+
+## Setup (Windows PowerShell)
+
+Run these in the folder that contains `pyproject.toml`:
 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+```
+
+## Live demo on your computer
+
+1. Start the **vulnerable** version:
+   ```powershell
+   .\.venv\Scripts\python.exe -m project1_access_control.vulnerable.app
+   ```
+2. Open http://127.0.0.1:5000 and log in as `alice` with password `alice-pass`.
+3. Change the address to http://127.0.0.1:5000/users/2. **Bob's email appears.**
+4. Press Ctrl+C in the terminal, then start the **secure** version:
+   ```powershell
+   .\.venv\Scripts\python.exe -m project1_access_control.secure.app
+   ```
+5. Log in as Alice again and open http://127.0.0.1:5000/users/2. **You get "Not Found".**
+
+## Run the tests
+
+```powershell
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
