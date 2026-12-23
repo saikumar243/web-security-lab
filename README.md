@@ -10,9 +10,9 @@ Built with Python, Flask, SQLite and pytest.
 |---|---------|--------|
 | 1 | [Access control](project1_access_control/) | Done |
 | 2 | Input validation (SQL injection, XSS, bad form data) | Planned |
-| 3 | Safe file upload | Planned |
-| 4 | Shopping coupons | Planned |
-| 5 | Password reset | Planned |
+| 3 | Safe file upload | Soon... Working On It |
+| 4 | Shopping coupons | Soon... Working On It |
+| 5 | Password reset | Soon... Working On It |
 
 ## Project 1 in one picture
 
