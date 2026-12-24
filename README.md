@@ -9,7 +9,11 @@ Built with Python, Flask, SQLite and pytest.
 | # | Project | Status |
 |---|---------|--------|
 | 1 | [Access control](project1_access_control/) | Done |
+<<<<<<< HEAD
 | 2 | [Input validation](p2_input_validation/) (SQL injection, XSS, bad form data) | Done |
+=======
+| 2 | Input validation (SQL injection, XSS, bad form data) | Planned |
+>>>>>>> 967f4727c035b26b00b0b2a62ca3cd12e5133200
 | 3 | Safe file upload | Soon... Working On It |
 | 4 | Shopping coupons | Soon... Working On It |
 | 5 | Password reset | Soon... Working On It |
