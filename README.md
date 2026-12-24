@@ -9,10 +9,10 @@ Built with Python, Flask, SQLite and pytest.
 | # | Project | Status |
 |---|---------|--------|
 | 1 | [Access control](project1_access_control/) | Done |
-| 2 | Input validation (SQL injection, XSS, bad form data) | Planned |
-| 3 | Safe file upload | Planned |
-| 4 | Shopping coupons | Planned |
-| 5 | Password reset | Planned |
+| 2 | [Input validation](p2_input_validation/) (SQL injection, XSS, bad form data) | Done |
+| 3 | Safe file upload | Soon... Working On It |
+| 4 | Shopping coupons | Soon... Working On It |
+| 5 | Password reset | Soon... Working On It |
 
 ## Project 1 in one picture
 
@@ -23,6 +23,15 @@ flowchart LR
     A["Alice opens /users/2"] --> V{"Which version?"}
     V -->|vulnerable| L["Checks only: logged in?"] --> B["Shows Bob's data ❌"]
     V -->|secure| O["Also checks: is this yours?"] --> N["Not Found ✅"]
+```
+
+## Project 2 in one picture
+
+```mermaid
+flowchart LR
+    U["User types input"] --> V{"Which version?"}
+    V -->|vulnerable| B["Input can run as SQL or script ❌"]
+    V -->|secure| G["Input is checked and treated as data ✅"]
 ```
 
 ## Setup (Windows PowerShell)
@@ -47,6 +56,18 @@ py -m venv .venv
    .\.venv\Scripts\python.exe -m project1_access_control.secure.app
    ```
 5. Log in as Alice again and open http://127.0.0.1:5000/users/2. **You get "Not Found".**
+
+### Project 2 demo
+
+1. Start the app first and leave it running:
+   ```powershell
+   .\.venv\Scripts\python.exe -m p2_input_validation.vulnerable.app
+   ```
+2. Open http://127.0.0.1:5001 and follow the [project 2 steps](p2_input_validation/README.md#live-demo).
+
+## Browser says "refused to connect"?
+
+Check that the app is still running in the terminal, the address starts with `http://`, and the port matches the one the terminal shows. If the app stopped, read the last error line.
 
 ## Run the tests
 
