@@ -10,7 +10,7 @@ Built with Python, Flask, SQLite and pytest.
 |---|---------|--------|
 | 1 | [Access control](project1_access_control/) | Done |
 | 2 | [Input validation](p2_input_validation/) (SQL injection, XSS, bad form data) | Done |
-| 3 | Safe file upload | Soon... Working On It |
+| 3 | [Safe file upload](p3_file_upload/) | Done |
 | 4 | Shopping coupons | Soon... Working On It |
 | 5 | Password reset | Soon... Working On It |
 
@@ -64,6 +64,14 @@ py -m venv .venv
    .\.venv\Scripts\python.exe -m p2_input_validation.vulnerable.app
    ```
 2. Open http://127.0.0.1:5001 and follow the [project 2 steps](p2_input_validation/README.md#live-demo).
+
+### Project 3 demo
+
+1. Start the app first and leave it running:
+   ```powershell
+   .\.venv\Scripts\python.exe -m p3_file_upload.vulnerable.app
+   ```
+2. Open http://127.0.0.1:5003 and follow the [project 3 steps](p3_file_upload/README.md#live-demo).
 
 ## Browser says "refused to connect"?
 
