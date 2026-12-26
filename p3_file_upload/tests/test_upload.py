@@ -64,7 +64,7 @@ def test_size_limit(bad, good):
 ])
 def test_good_files_download_safely(good, name, data):
     url = link(send(good, name, data))
-    assert name not in url  # server chose a new name
+    assert re.fullmatch(r"/files/[0-9a-f]{32}\.(png|jpg|pdf)", url)  # new random name
     with good.get(url) as response:
         assert response.data == data
         assert response.headers["Content-Disposition"].startswith("attachment")
