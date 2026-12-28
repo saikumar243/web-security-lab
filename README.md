@@ -12,7 +12,7 @@ Built with Python, Flask, SQLite and pytest.
 | 2 | [Input validation](p2_input_validation/) (SQL injection, XSS, bad form data) | Done |
 | 3 | [Safe file upload](p3_file_upload/) | Done |
 | 4 | [Shopping coupons](p4_coupons/) | Done |
-| 5 | Password reset | Soon... Working On It |
+| 5 | [Password reset](p5_password_reset/) | Done |
 
 ## Project 1 in one picture
 
@@ -32,6 +32,33 @@ flowchart LR
     U["User types input"] --> V{"Which version?"}
     V -->|vulnerable| B["Input can run as SQL or script ❌"]
     V -->|secure| G["Input is checked and treated as data ✅"]
+```
+
+## Project 3 in one picture
+
+```mermaid
+flowchart LR
+    U["User uploads a file"] --> V{"Which version?"}
+    V -->|vulnerable| B["Any file is saved and opened ❌"]
+    V -->|secure| G["Type, content and size are checked ✅"]
+```
+
+## Project 4 in one picture
+
+```mermaid
+flowchart LR
+    U["5 fast coupon requests"] --> V{"Which version?"}
+    V -->|vulnerable| B["Discount given 5 times ❌"]
+    V -->|secure| G["Discount given once ✅"]
+```
+
+## Project 5 in one picture
+
+```mermaid
+flowchart LR
+    U["Attacker uses own reset link"] --> V{"Which version?"}
+    V -->|vulnerable| B["Can change Alice's password ❌"]
+    V -->|secure| G["Can change only own password ✅"]
 ```
 
 ## Setup (Windows PowerShell)
@@ -80,6 +107,14 @@ py -m venv .venv
    .\.venv\Scripts\python.exe -m p4_coupons.vulnerable.app
    ```
 2. Open http://127.0.0.1:5005 and follow the [project 4 steps](p4_coupons/README.md#live-demo).
+
+### Project 5 demo
+
+1. Start the app first and leave it running:
+   ```powershell
+   .\.venv\Scripts\python.exe -m p5_password_reset.vulnerable.app
+   ```
+2. Open http://127.0.0.1:5007 and follow the [project 5 steps](p5_password_reset/README.md#live-demo).
 
 ## Browser says "refused to connect"?
 
