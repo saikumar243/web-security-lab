@@ -91,6 +91,7 @@ py -m venv .venv
 ```
 
 ## Live demo on your computer
+### Project 1 demo
 
 1. Start the **vulnerable** version:
    ```powershell
@@ -136,9 +137,12 @@ py -m venv .venv
    ```
 2. Open http://127.0.0.1:5007 and follow the [project 5 steps](p5_password_reset/README.md#live-demo).
 
-### Projects 6 and 7 demos
+### Projects 6 demos
 
-Follow [project 6 steps](p6_logout/README.md#live-demo) and [project 7 steps](p7_api_security/README.md#live-demo).
+Follow [project 6 steps](p6_logout/README.md#live-demo) 
+
+### Project 7 demo
+Follow the [project 7 steps](p7_api_security/README.md#live-demo).
 
 ## Browser says "refused to connect"?
 
