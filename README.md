@@ -13,6 +13,8 @@ Built with Python, Flask, SQLite and pytest.
 | 3 | [Safe file upload](p3_file_upload/) | Done |
 | 4 | [Shopping coupons](p4_coupons/) | Done |
 | 5 | [Password reset](p5_password_reset/) | Done |
+| 6 | [Safe logout](p6_logout/) | Done |
+| 7 | [API security](p7_api_security/) | Done |
 
 ## Project 1 in one picture
 
@@ -59,6 +61,24 @@ flowchart LR
     U["Attacker uses own reset link"] --> V{"Which version?"}
     V -->|vulnerable| B["Can change Alice's password ❌"]
     V -->|secure| G["Can change only own password ✅"]
+```
+
+## Project 6 in one picture
+
+```mermaid
+flowchart LR
+    U["Log out, then reuse the old cookie"] --> V{"Which version?"}
+    V -->|vulnerable| B["Still logged in ❌"]
+    V -->|secure| G["Rejected ✅"]
+```
+
+## Project 7 in one picture
+
+```mermaid
+flowchart LR
+    U["App asks for another user's note"] --> V{"Which version?"}
+    V -->|vulnerable| B["Note is shown ❌"]
+    V -->|secure| G["Not found ✅"]
 ```
 
 ## Setup (Windows PowerShell)
@@ -115,6 +135,10 @@ py -m venv .venv
    .\.venv\Scripts\python.exe -m p5_password_reset.vulnerable.app
    ```
 2. Open http://127.0.0.1:5007 and follow the [project 5 steps](p5_password_reset/README.md#live-demo).
+
+### Projects 6 and 7 demos
+
+Follow [project 6 steps](p6_logout/README.md#live-demo) and [project 7 steps](p7_api_security/README.md#live-demo).
 
 ## Browser says "refused to connect"?
 
